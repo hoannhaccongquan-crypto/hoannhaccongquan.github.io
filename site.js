@@ -24,27 +24,32 @@ function build(){
   const page=document.body.dataset.page||'';
   const nav=document.createElement('header');nav.className='nav';
   nav.innerHTML=
-  '<nav class="pill" aria-label="Điều hướng chính">'+
-    '<button class="ic" id="hn-menuBtn" aria-label="Mở menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'+
-    '<a class="ic" href="index.html" aria-label="Trang chủ Hoan Nhạc Công Quán"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></a>'+
-    '<a class="tx" data-p="library" href="thu-vien.html">Thư Viện</a>'+
-    '<a class="tx" data-p="market" href="cho.html">Chợ Trao Đổi</a>'+
-    '<a class="tx" data-p="studio" href="editor.html">Xưởng Soạn</a>'+
-    '<input id="hn-q" type="search" placeholder="Tìm truyện, tác giả…" aria-label="Tìm kiếm" hidden>'+
-    '<button class="ic" id="hn-searchBtn" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>'+
-  '</nav>'+
-  '<div class="pill">'+
-    '<button class="ic" id="hn-bell" aria-label="Thông báo"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15zM10 21h4"/></svg></button>'+
-    '<button class="ic" id="hn-theme" aria-label="Đổi giao diện sáng tối"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></button>'+
+  '<div class="grp">'+
+    '<div class="pill m" id="hn-mpill">'+
+      '<button class="ic tg" id="hn-menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="hn-mex">'+
+        '<svg class="i-open" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'+
+        '<svg class="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'+
+      '<nav class="ex" id="hn-mex" aria-label="Điều hướng chính">'+
+        '<a data-p="home" href="index.html">Trang chủ</a>'+
+        '<a data-p="library" href="thu-vien.html">Thư Viện</a>'+
+        '<a data-p="market" href="cho.html">Chợ Trao Đổi</a>'+
+        '<a data-p="studio" href="editor.html">Xưởng Soạn</a>'+
+      '</nav>'+
+    '</div>'+
+    '<div class="pill s" id="hn-spill">'+
+      '<button class="ic tg" id="hn-searchBtn" type="button" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="hn-sex"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>'+
+      '<div class="ex" id="hn-sex"><input id="hn-q" type="search" placeholder="Tìm truyện, tác giả…" aria-label="Tìm kiếm"></div>'+
+    '</div>'+
+  '</div>'+
+  '<div class="pill r">'+
+    '<button class="ic" id="hn-bell" type="button" aria-label="Thông báo"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15zM10 21h4"/></svg></button>'+
+    '<button class="ic" id="hn-theme" type="button" aria-label="Đổi giao diện sáng tối"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></button>'+
     '<span class="gem" id="hn-gem" hidden></span>'+
-    '<button class="av" id="hn-av" aria-label="Tài khoản" title="Đăng nhập"></button>'+
+    '<button class="av" id="hn-av" type="button" aria-label="Tài khoản" title="Đăng nhập"></button>'+
   '</div>'+
   '<div class="pop" id="hn-bellPop" hidden>Chưa có thông báo mới.</div>'+
   '<div class="pop" id="hn-menu" hidden></div>';
   const a=nav.querySelector('[data-p="'+page+'"]');if(a)a.classList.add('on');
-
-  const dr=document.createElement('aside');dr.id='hn-drawer';dr.hidden=true;dr.setAttribute('aria-label','Menu');
-  dr.innerHTML='<nav><p class="t">Hoan Nhạc Công Quán</p><a href="index.html">Trang chủ</a><a href="thu-vien.html">Thư Viện</a><a href="cho.html">Chợ Trao Đổi</a><a href="editor.html">Xưởng Soạn</a></nav>';
 
   const toast=document.createElement('div');toast.id='hn-toast';toast.hidden=true;toast.setAttribute('role','status');
 
@@ -65,7 +70,7 @@ function build(){
     '<p style="margin:0;text-align:center;color:var(--mute)"><span id="hn-aAsk">Bạn chưa có tài khoản?</span> <a href="#" id="hn-aSw" style="color:var(--acc);font-weight:600">Đăng ký</a> / <a href="#" id="hn-aGuest" style="color:var(--acc);font-weight:600">Tài khoản khách</a></p>'+
   '</div>';
 
-  document.body.prepend(nav,dr,toast);
+  document.body.prepend(nav,toast);
   document.body.appendChild(dlg);
   document.querySelectorAll('dialog').forEach(addX);
 }
@@ -283,17 +288,26 @@ HN.reloadMe=async()=>{await refreshMe()};
 function init(){
   build();
   $('#hn-theme').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('hn-theme',t)}catch(e){}};
-  const dr=$('#hn-drawer');
-  $('#hn-menuBtn').onclick=()=>{dr.hidden=false};
-  dr.addEventListener('click',e=>{if(e.target===dr||e.target.closest('a'))dr.hidden=true});
-  $('#hn-bell').onclick=e=>{e.stopPropagation();$('#hn-menu').hidden=true;$('#hn-bellPop').hidden=!$('#hn-bellPop').hidden};
+  const mp=$('#hn-mpill'),sp=$('#hn-spill');
+  const setOpen=(p,on)=>{p.classList.toggle('open',on);p.querySelector('.tg').setAttribute('aria-expanded',on?'true':'false')};
+  const closeAll=except=>{
+    [mp,sp].forEach(p=>{if(p!==except&&p.classList.contains('open'))setOpen(p,false)});
+    if(except!==sp&&$('#hn-q').value){$('#hn-q').value='';HN.filter()}
+  };
+  HN.closeNav=()=>closeAll(null);
+  $('#hn-menuBtn').onclick=e=>{e.stopPropagation();const on=!mp.classList.contains('open');closeAll(mp);document.querySelectorAll('.pop').forEach(x=>{x.hidden=true});setOpen(mp,on)};
+  $('#hn-searchBtn').onclick=e=>{e.stopPropagation();const on=!sp.classList.contains('open');closeAll(sp);document.querySelectorAll('.pop').forEach(x=>{x.hidden=true});setOpen(sp,on);if(on)$('#hn-q').focus()};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll(null)});
+  $('#hn-bell').onclick=e=>{e.stopPropagation();closeAll(null);$('#hn-menu').hidden=true;$('#hn-bellPop').hidden=!$('#hn-bellPop').hidden};
   $('#hn-av').onclick=e=>{
-    e.stopPropagation();$('#hn-bellPop').hidden=true;
+    e.stopPropagation();closeAll(null);$('#hn-bellPop').hidden=true;
     if(!HN.user&&!guestLocal){HN.openAuth();return}
     const m=$('#hn-menu');if(m.hidden){menu();m.hidden=false}else m.hidden=true;
   };
-  document.addEventListener('click',e=>{if(!e.target.closest('.pop'))document.querySelectorAll('.pop').forEach(p=>{p.hidden=true})});
-  $('#hn-searchBtn').onclick=()=>{const q=$('#hn-q');q.hidden=!q.hidden;if(!q.hidden)q.focus();else{q.value='';HN.filter()}};
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.pop'))document.querySelectorAll('.pop').forEach(p=>{p.hidden=true});
+    if(!e.target.closest('#hn-mpill,#hn-spill'))closeAll(null);
+  });
   $('#hn-q').oninput=HN.filter;
   $('#hn-aGo').onclick=auth;
   $('#hn-aSw').onclick=e=>{e.preventDefault();setMode(amode==='in'?'up':'in')};
