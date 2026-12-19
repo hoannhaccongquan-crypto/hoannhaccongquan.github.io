@@ -69,7 +69,6 @@ dialog form{padding:18px;display:grid;gap:10px}
 .bkm{display:flex;gap:10px}
 .cv{width:60px;height:90px;flex-shrink:0;border-radius:4px;background:var(--line) center/cover no-repeat;display:grid;place-items:center;font-size:26px}
 .ds{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-header .lk{padding:6px 11px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);text-decoration:none}header .lk:hover{border-color:var(--acc)}
 #gemChip{padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:600}
 .av{display:inline-grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;flex-shrink:0}
 #bAuth:has(.av){padding:3px;border-radius:50%}
@@ -98,7 +97,7 @@ label input,label textarea{background:var(--bg);border:1px solid var(--line);bor
   <button id="bNew">Sách mới</button>
   <button id="bOpen">Mở bản nháp</button>
   <button id="bSave">Lưu bản nháp</button>
-  <button id="bAuth">Đăng nhập</button><a class="lk" href="thu-vien.html">Thư Viện</a><a class="lk" href="cho.html">Chợ</a><span id="gemChip" hidden></span><button id="bMarket">Sàn 💎</button><button id="bShelf">Kệ sách</button><button id="bShelfSave" class="pri">Lưu lên kệ</button>
+  <button id="bAuth" hidden>Đăng nhập</button><span id="gemChip" hidden></span><button id="bMarket" hidden>Sàn 💎</button><button id="bShelf" hidden>Kệ sách</button><button id="bShelfSave" class="pri">Lưu lên kệ</button>
   <button id="bMeta">Thông tin sách</button>
   <button id="bExp" class="pri">Xuất EPUB</button>
 </header>
@@ -166,7 +165,7 @@ label input,label textarea{background:var(--bg);border:1px solid var(--line);bor
     <div id="authGuest" hidden>
       <p id="aGuest" style="margin:0;line-height:1.55"></p>
       <div class="row" style="justify-content:center"><button type="button" class="pri" id="gLogin">Đăng nhập</button><button type="button" id="gReg">Đăng ký</button></div>
-      <div class="row" style="justify-content:center"><button type="button" id="gOut">Thoát tài khoản khách</button></div>
+      <div class="row" style="justify-content:center"><button type="button" id="gShelf">📚 Kệ tạm</button><button type="button" id="gOut">Thoát tài khoản khách</button></div>
     </div>
     <div id="authOut" hidden>
       <div id="acctMain">
@@ -178,6 +177,7 @@ label input,label textarea{background:var(--bg);border:1px solid var(--line);bor
         <div class="cal" id="cal"></div>
         <small id="cStat" style="color:var(--mute);display:block;margin:8px 0"></small>
         <button type="button" class="pri" id="cGo" style="width:100%;padding:9px">Điểm danh hôm nay</button>
+        <button type="button" id="acShelf" style="width:100%;padding:9px;margin-top:8px">📚 Kệ sách</button>
         <button type="button" id="acMarket" style="width:100%;padding:9px;margin-top:8px">🛒 Sàn trao đổi / Chợ</button>
         <button type="button" id="acShop" style="width:100%;padding:9px;margin-top:8px">🏪 Cửa hàng của tôi</button>
         <button type="button" id="acAdmin" hidden style="width:100%;padding:9px;margin-top:8px">🛡 Quản trị</button>
@@ -492,6 +492,7 @@ function updateAuth(){
   const hb=$('#bAuth');
   if(real){hb.textContent='';hb.appendChild(avatarEl(28));hb.title='Tài khoản: '+nameOf(user)}
   else{hb.textContent=(user||guestLocal)?'Khách':'Đăng nhập';hb.title='Đăng nhập, đăng ký hoặc dùng tài khoản khách'}
+  hb.hidden=!(real||user||guestLocal);
   $('#kMine').textContent=isGuest()?'Kệ tạm':'Kệ của tôi';
   $('#aGuest').textContent='Bạn đang dùng Tài khoản khách. Khách chỉ xem được các kệ công khai và soạn thảo tự do. '
     +(user?'Sách lưu lên kệ chỉ được giữ tạm khoảng 1 đến 3 ngày (tối đa 3 cuốn) và có thể bị mất, vì web không lưu lịch sử của khách; nếu xóa dữ liệu trình duyệt thì mất ngay. ':'Chế độ này hiện chưa lưu tạm được lên kệ. ')
@@ -882,7 +883,9 @@ async function saveProfile(patch,okText){
 }
 $('#acSet').onclick=()=>showAcct('set');
 $('#acShop').onclick=()=>{$('#dAuth').close();tab='shop';$('#bShelf').click()};
-$('#acMarket').onclick=()=>{$('#dAuth').close();$('#bMarket').click()};
+$('#acShelf').onclick=()=>{$('#dAuth').close();tab='mine';$('#bShelf').click()};
+$('#gShelf').onclick=()=>{$('#dAuth').close();tab='mine';$('#bShelf').click()};
+$('#acMarket').onclick=()=>{location.href='cho.html'};
 $('#stBack').onclick=()=>showAcct('main');
 $('#stAv').onclick=()=>$('#fAv').click();
 $('#stCv').onclick=()=>$('#fCv').click();
